@@ -1,0 +1,34 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block content %}
+
+<h2>Task Details</h2>
+
+<h3>{{ todo.title }}</h3>
+
+<p>
+    Description:
+    {% if todo.description %}
+        {{ todo.description }}
+    {% else %}
+        No description provided.
+    {% endif %}
+</p>
+
+<p>
+    Status:
+    {% if todo.completed %}
+        Completed
+    {% else %}
+        Incomplete
+    {% endif %}
+</p>
+
+<p>Created: {{ todo.created_at }}</p>
+
+<a href="{% url 'tasks:todo_list' %}">Back to Task List</a>
+
+{% endblock %}
