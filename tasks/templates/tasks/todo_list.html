@@ -7,6 +7,8 @@
 
 <h2>My Tasks</h2>
 
+<a href="{% url 'tasks:todo_create' %}">Add New Task</a>
+
 {% if todos %}
     <ul>
         {% for todo in todos %}
